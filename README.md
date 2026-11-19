@@ -1,5 +1,7 @@
 # lmctl-ai/integration
 
+Documentation: [Quick reference](https://www.lmctl.com/tools/integration/) · [LLM skill](https://www.lmctl.com/tools/integration/skill.html) · [Guide](https://www.lmctl.com/tools/integration/guide.html) · [Reference](https://www.lmctl.com/tools/integration/reference.html)
+
 Integration scenarios and reusable GitHub Actions for **published** lmctl, lmscript and lmcode hosts.
 Everything here installs released artifacts (npm `@lmctl-ai/lmctl`, GitHub release assets) and tests those,
 not a source checkout. The repo is public so Actions minutes are free. Results are advisory: no release
