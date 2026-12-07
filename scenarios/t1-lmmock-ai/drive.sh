@@ -14,7 +14,7 @@ else
 fi
 lmctl --non-interactive seed team.lmctl >/dev/null
 rc=0
-lmscript --no-preflight run.lms || rc=$?
+lmscript run.lms || rc=$?
 # Print what the mock saw even when the script failed: it is the evidence for the cause.
 seen=$(curl -fsS "$LMMOCK_URL/__inspect" || true)
 echo "inspect: $seen"

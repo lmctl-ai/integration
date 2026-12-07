@@ -1,4 +1,5 @@
-// Slot i of lm_fanout answers prompt i. Success of a slot means status "ok" AND a non-empty reply.
+// Ordered fan-out: parallel_map over lm_prompt, one member per slot (newer lmctl retired lm_fanout).
+// Slot i answers prompt i. Success of a slot means status "ok" AND a non-empty reply.
 failed = 0;
 
 function verdict(name, ok, detail) {
@@ -17,7 +18,11 @@ function usable(r) {
 members = lm_members("team.lmctl").members;
 failed = failed + verdict("three members seeded", len(members) == 3, "members=" + str(len(members)));
 
-rs = lm_fanout(members, ["ping", "fail me", "empty please"]);
+prompts = ["ping", "fail me", "empty please"];
+function slot(i) {
+  return lm_prompt("team.lmctl", members[i].alias, prompts[i]);
+}
+rs = parallel_map([0, 1, 2], slot);
 failed = failed + verdict("one result per participant", len(rs) == 3, "results=" + str(len(rs)));
 
 failed = failed + verdict("slot 0 ok reply in order", usable(rs[0]) && rs[0].reply == "pong", "status=" + str(rs[0].status) + " reply=" + str(rs[0].get("reply", "-")));

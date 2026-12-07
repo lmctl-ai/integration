@@ -11,7 +11,7 @@ if [ "$1" = seed ]; then
 fi
 mode=$1 status=$2 class=$3 count=$4
 rc=0
-out=$(lmscript --no-preflight run.lms "$mode" "$status" "$class" 2>&1) || rc=$?
+out=$(lmscript run.lms "$mode" "$status" "$class" 2>&1) || rc=$?
 echo "$out" | grep -E '^(PASS|FAIL|got:)' || true
 served=$(curl -fsS "$LMMOCK_URL/__requests" | sed -n 's/.*"count":\([0-9]*\).*/\1/p')
 echo "requests served by the mock: $served (expected $count)"

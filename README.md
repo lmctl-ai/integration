@@ -55,7 +55,7 @@ the checksum, tag and pin controls) and `scenarios` (one leg per `{lmctl} x {lmm
 | Tier | Path | Chain | Needs |
 |---|---|---|---|
 | T0 | `scenarios/t0-claudemock` | lmscript `lm_prompt` to the in-process ClaudeMock provider (ok, scripted error, empty reply, delayed reply) | published lmctl only, no network |
-| T0 | `scenarios/t0-fanout` | `lm_fanout` over three ClaudeMock members: slot order preserved, scripted error, ok-but-empty | published lmctl only |
+| T0 | `scenarios/t0-fanout` | ordered fan-out (`parallel_map` over `lm_prompt`) to three ClaudeMock members: slot order preserved, scripted error, ok-but-empty | published lmctl only |
 | T0 | `scenarios/t0-provider-smoke-mock` | the shape of mono-test `provider-smoke.mjs` (fresh seed, ping, three-turn conversation, provider error fails the case) against ClaudeMock instead of a live vendor | published lmctl only |
 | T1 | `scenarios/t1-lmmock-ai` | lmscript, lmctl, `miniplayer acp`, HTTP, lmmock `llm-api.lms`; asserts the mock itself saw model `mock-agent` | lmctl, lmmock, miniplayer |
 | T1 | `scenarios/t1-lmmock-modes` | same chain, one `lmmock exec` per mode (ok, retry, unauthorized, rate-limit, server-error, bad-json); asserts lmctl `error_class` and, through lmmock `GET /__requests`, how many requests the mock served (the 429 attempt of `retry` really happened) | lmmock with `/__requests` (v0.1.35+) and `retry` on Responses (v0.1.36+) |
@@ -68,7 +68,7 @@ Rules every scenario follows:
 - The mock lives and dies with `lmmock exec ... -- <test command>`; no background server, no fixed port.
 - `status: "ok"` is not success: a scenario also checks the reply (an ok status with an empty reply is a failure).
 - No timeout or hang scenarios; the job `timeout-minutes` is the only guard.
-- Scripts pass `--no-preflight` to lmscript (the default dry preflight would run effects twice).
+- Scripts run `lmscript FILE` with no extra flag: lmctl 0.2.452+ checks then executes once and rejects the removed `--no-preflight`.
 
 ## PR gate
 
