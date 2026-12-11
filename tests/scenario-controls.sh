@@ -51,7 +51,7 @@ if [ $rc -ne 0 ] && echo "$out" | grep -q 'FAIL turn 3 total is 10'; then ok "co
 
 # E. T1 (only when its tools are installed)
 if [ -n "${INTEGRATION_ASSETS_LMMOCK:-}" ] && command -v lmmock >/dev/null && command -v miniplayer >/dev/null \
-   && ! lmctl lint "$repo/scenarios/t1-lmmock-ai/team.lmctl" 2>&1 | grep -q 'Invalid provider'; then
+   && ! { t1lint=$(lmctl lint "$repo/scenarios/t1-lmmock-ai/team.lmctl" 2>&1 || true); printf '%s' "$t1lint" | grep -q 'Invalid provider'; }; then
   out=$(bash "$repo/scripts/run-scenario.sh" "$repo/scenarios/t1-lmmock-ai" 2>&1); rc=$?
   if [ $rc -eq 0 ] && echo "$out" | grep -q 'T1 mock saw the request'; then ok "T1 baseline is green"; else bad "T1 baseline ($rc): $out"; fi
   out=$(INTEGRATION_CONTROL_NO_BASEURL=1 bash "$repo/scripts/run-scenario.sh" "$repo/scenarios/t1-lmmock-ai" 2>&1); rc=$?

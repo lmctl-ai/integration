@@ -9,7 +9,8 @@ tar xzf "$INTEGRATION_ASSETS_LMMOCK/examples.tar.gz" -C "$examples"
 lmmock --version
 # lmctl 0.2.521+ dropped the miniplayer provider (its `lmplayer` provider is the unrelated OpenCode fork), so this
 # chain cannot run there. Skip loudly instead of failing; the 0.2.450 pin keeps T1 covered.
-if lmctl lint team.lmctl 2>&1 | grep -q 'Invalid provider'; then
+lint=$(lmctl lint team.lmctl 2>&1 || true)
+if printf '%s' "$lint" | grep -q 'Invalid provider'; then
   echo "SKIP $(basename "$PWD"): lmctl $(lmctl --version) has no miniplayer provider"; exit 0
 fi
 lmctl --version
