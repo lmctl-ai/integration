@@ -50,7 +50,8 @@ out=$(bash "$repo/scripts/run-scenario.sh" "$tmp/smoke-nototal" 2>&1); rc=$?
 if [ $rc -ne 0 ] && echo "$out" | grep -q 'FAIL turn 3 total is 10'; then ok "control: removing the total entry turns provider smoke red"; else bad "removed total entry stayed green ($rc): $out"; fi
 
 # E. T1 (only when its tools are installed)
-if [ -n "${INTEGRATION_ASSETS_LMMOCK:-}" ] && command -v lmmock >/dev/null && command -v miniplayer >/dev/null; then
+if [ -n "${INTEGRATION_ASSETS_LMMOCK:-}" ] && command -v lmmock >/dev/null && command -v miniplayer >/dev/null \
+   && ! lmctl lint "$repo/scenarios/t1-lmmock-ai/team.lmctl" 2>&1 | grep -q 'Invalid provider'; then
   out=$(bash "$repo/scripts/run-scenario.sh" "$repo/scenarios/t1-lmmock-ai" 2>&1); rc=$?
   if [ $rc -eq 0 ] && echo "$out" | grep -q 'T1 mock saw the request'; then ok "T1 baseline is green"; else bad "T1 baseline ($rc): $out"; fi
   out=$(INTEGRATION_CONTROL_NO_BASEURL=1 bash "$repo/scripts/run-scenario.sh" "$repo/scenarios/t1-lmmock-ai" 2>&1); rc=$?
@@ -67,7 +68,7 @@ if [ -n "${INTEGRATION_ASSETS_LMMOCK:-}" ] && command -v lmmock >/dev/null && co
   out=$(bash "$repo/scripts/run-scenario.sh" "$tmp/modes-count" 2>&1); rc=$?
   if [ $rc -ne 0 ] && echo "$out" | grep -q 'mock served 2 requests, expected 1'; then ok "control: a wrong expected request count turns T1 modes red (the 429 attempt is counted)"; else bad "wrong request count stayed green ($rc): $out"; fi
 else
-  echo "SKIP T1 controls: lmmock, miniplayer or INTEGRATION_ASSETS_LMMOCK missing"
+  echo "SKIP T1 controls: lmmock, miniplayer or INTEGRATION_ASSETS_LMMOCK missing, or lmctl has no miniplayer provider"
 fi
 
 rm -rf "$tmp"

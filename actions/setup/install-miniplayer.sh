@@ -24,8 +24,6 @@ bin="${INTEGRATION_BIN:-$root/integration-bin}"
 mkdir -p "$bin"
 printf '#!/usr/bin/env bash\nexec node "%s/bin/miniplayer.js" "$@"\n' "$src" > "$bin/miniplayer"
 chmod +x "$bin/miniplayer"
-# lmctl 0.2.521+ names the provider (and its binary) lmplayer.
-cp "$bin/miniplayer" "$bin/lmplayer"
 add_path "$bin"
 # Suites that want the JS entry itself (mono-test miniplayer-tools) read this.
 if [ -n "${GITHUB_ENV:-}" ]; then echo "INTEGRATION_MINIPLAYER_JS=$src/bin/miniplayer.js" >> "$GITHUB_ENV"; fi

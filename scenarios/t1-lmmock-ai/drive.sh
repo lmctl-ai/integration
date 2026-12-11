@@ -12,8 +12,6 @@ if [ "${INTEGRATION_CONTROL_NO_BASEURL:-}" = 1 ]; then
 else
   printf '{"provider":{"openai":{"baseURL":"%s/v1"}}}' "$LMMOCK_URL" > "$MINIPLAYER_CONFIG"
 fi
-# lmctl 0.2.521+ renamed the miniplayer provider to lmplayer; older lmctl only knows miniplayer.
-lmctl lint team.lmctl >/dev/null 2>&1 || sed -i 's/provider=miniplayer/provider=lmplayer/' team.lmctl
 lmctl --non-interactive seed team.lmctl >/dev/null
 rc=0
 lmscript run.lms || rc=$?

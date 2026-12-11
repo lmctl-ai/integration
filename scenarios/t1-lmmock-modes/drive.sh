@@ -6,8 +6,6 @@ cd "$(dirname "$0")"
 export MINIPLAYER_CATALOG="$PWD/catalog.json" OPENAI_API_KEY=fixture-key MINIPLAYER_CONFIG="$PWD/miniplayer.json"
 printf '{"provider":{"openai":{"baseURL":"%s/v1"}}}' "$LMMOCK_URL" > "$MINIPLAYER_CONFIG"
 if [ "$1" = seed ]; then
-  # lmctl 0.2.521+ renamed the miniplayer provider to lmplayer; older lmctl only knows miniplayer.
-  lmctl lint team.lmctl >/dev/null 2>&1 || sed -i 's/provider=miniplayer/provider=lmplayer/' team.lmctl
   lmctl --non-interactive seed team.lmctl >/dev/null
   exit 0
 fi

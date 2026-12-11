@@ -7,6 +7,11 @@ cd "$(dirname "$0")"
 examples=$(mktemp -d)
 tar xzf "$INTEGRATION_ASSETS_LMMOCK/examples.tar.gz" -C "$examples"
 lmmock --version
+# lmctl 0.2.521+ dropped the miniplayer provider (its `lmplayer` provider is the unrelated OpenCode fork), so this
+# chain cannot run there. Skip loudly instead of failing; the 0.2.450 pin keeps T1 covered.
+if lmctl lint team.lmctl 2>&1 | grep -q 'Invalid provider'; then
+  echo "SKIP $(basename "$PWD"): lmctl $(lmctl --version) has no miniplayer provider"; exit 0
+fi
 lmctl --version
 run_case() { # mode status class count
   printf '{"apiKey":"fixture-key","mode":"%s"}' "$1" > "cfg-$1.json"
