@@ -9,4 +9,4 @@ examples=$(mktemp -d)
 tar xzf "$INTEGRATION_ASSETS_LMMOCK/examples.tar.gz" -C "$examples"
 lmmock --version
 lmctl --version
-exec lmmock exec --script "$examples/examples/llm-api.lms" -- bash "$PWD/drive.sh"
+exec lmmock exec --builtin llm-api -- bash "$PWD/drive.sh"

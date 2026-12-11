@@ -8,15 +8,14 @@ examples=$(mktemp -d)
 tar xzf "$INTEGRATION_ASSETS_LMMOCK/examples.tar.gz" -C "$examples"
 lmmock --version
 lmctl --version
-script="$examples/examples/llm-api.lms"
 run_case() { # mode status class count
   printf '{"apiKey":"fixture-key","mode":"%s"}' "$1" > "cfg-$1.json"
   echo "== case $1"
-  lmmock exec --script "$script" --config "$PWD/cfg-$1.json" -- bash "$PWD/drive.sh" "$@"
+  lmmock exec --builtin llm-api --config "$PWD/cfg-$1.json" -- bash "$PWD/drive.sh" "$@"
 }
 # seed under mode ok (the seed turn is a real request)
 printf '{"apiKey":"fixture-key","mode":"ok"}' > cfg-seed.json
-lmmock exec --script "$script" --config "$PWD/cfg-seed.json" -- bash "$PWD/drive.sh" seed
+lmmock exec --builtin llm-api --config "$PWD/cfg-seed.json" -- bash "$PWD/drive.sh" seed
 while read -r mode status class count; do
   case "$mode" in ''|\#*) continue ;; esac
   run_case "$mode" "$status" "$class" "$count"
