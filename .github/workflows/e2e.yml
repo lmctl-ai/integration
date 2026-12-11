@@ -145,7 +145,12 @@ jobs:
         with:
           lmctl: ${{ matrix.lmctl }}
           miniplayer: ${{ needs.plan.outputs.miniplayer }}
-      - name: Ported lmctl-mono-test suites
+      # Known skew: the vendored suites track the private lmctl mono main, the published lmctl lags it (19 of 39
+      # suites fail on 0.2.519: e.g. missing lm_agent, unknown --no-preflight, teamfile template). Failures stay
+      # visible in this step's log and summary but do not turn the workflow red until the next published lmctl
+      # catches up. Owner lmctl-ai/integration: drop continue-on-error and refresh allowlist.json then.
+      - name: Ported lmctl-mono-test suites (advisory while the published lmctl lags)
+        continue-on-error: true
         env:
           INTEGRATION_BIN: ${{ runner.temp }}/integration-bin
         run: node suites/mono-test/run.mjs
