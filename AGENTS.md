@@ -2,6 +2,14 @@
 
 Integration tests of published lmctl-ai artifacts (npm `@lmctl-ai/lmctl`, lmmock, miniplayer). See `README.md` for the reusable action and workflow.
 
+## Relationships
+
+```repo-map
+repo: lmctl-ai/integration
+depends_on: lmctlhq/lmctl-mono-test
+tests: lmctl-ai/lmctl, lmctl-ai/lmmock, lmctl-ai/miniplayer
+```
+
 - Small repo: no durable-memory directory; this file and `README.md` are the memory.
 - Inputs are pinned in `versions.lock`; `latest` and `staging` legs run beside the pin.
 - Local checks: `bash tests/scenario-controls.sh`, `bash tests/suite-controls.sh`, `bash tests/setup-selftest.sh`.
